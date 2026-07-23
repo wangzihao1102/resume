@@ -1,0 +1,2 @@
+# 告诉 GitHub Pages 不要运行 Jekyll 处理这个仓库
+# 我们已预先构建好 dist/ 目录并通过 Actions 上传静态文件
