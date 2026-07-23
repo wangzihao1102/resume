@@ -1,0 +1,120 @@
+{
+  "certifications": [
+    {
+      "date": "2021-06",
+      "issuer": "Amazon Web Services",
+      "name": "AWS Solutions Architect Associate"
+    },
+    {
+      "date": "2020-03",
+      "issuer": "PMI",
+      "name": "PMP 项目管理认证"
+    }
+  ],
+  "education": [
+    {
+      "degree": "本科",
+      "description": "GPA 3.8/4.0，获校级奖学金",
+      "end_date": "2016-07",
+      "major": "计算机科学与技术",
+      "school": "北京大学",
+      "start_date": "2012-09"
+    }
+  ],
+  "languages": [
+    {
+      "name": "中文",
+      "proficiency": "母语"
+    },
+    {
+      "name": "英语",
+      "proficiency": "流利 (CET-6)"
+    }
+  ],
+  "personal_info": {
+    "avatar_url": "",
+    "email": "zhangsan@example.com",
+    "location": "北京",
+    "name": "王子浩",
+    "phone": "138-0000-0000",
+    "summary": "拥有8年软件开发经验的软件工程师，专注于 Web 全栈开发。热爱技术，善于解决复杂问题，具有良好的团队协作能力。",
+    "title": "高级软件工程师",
+    "website": "https://zhangsan.dev"
+  },
+  "projects": [
+    {
+      "description": "基于微服务架构的全功能电商管理平台，包含订单管理、库存管理、数据分析等模块。",
+      "name": "电商管理平台",
+      "technologies": [
+        "Python",
+        "Flask",
+        "React",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "url": "https://github.com/zhangsan/ecommerce-platform"
+    },
+    {
+      "description": "面向运维团队的数据可视化监控系统，支持实时告警和历史数据查询。",
+      "name": "实时数据监控系统",
+      "technologies": [
+        "Python",
+        "WebSocket",
+        "Vue.js",
+        "InfluxDB"
+      ],
+      "url": "https://github.com/zhangsan/monitor"
+    }
+  ],
+  "skills": [
+    {
+      "level": "精通",
+      "name": "Python"
+    },
+    {
+      "level": "精通",
+      "name": "JavaScript"
+    },
+    {
+      "level": "熟练",
+      "name": "Java"
+    },
+    {
+      "level": "熟练",
+      "name": "React / Vue"
+    },
+    {
+      "level": "熟练",
+      "name": "Docker / K8s"
+    },
+    {
+      "level": "熟练",
+      "name": "MySQL / PostgreSQL"
+    }
+  ],
+  "work_experience": [
+    {
+      "company": "ABC 科技有限公司",
+      "description": "负责核心业务系统架构设计与开发",
+      "end_date": "至今",
+      "highlights": [
+        "主导微服务架构改造，系统吞吐量提升 300%",
+        "带领 5 人团队完成电商平台重构",
+        "建立代码审查和自动化测试流程"
+      ],
+      "position": "高级软件工程师",
+      "start_date": "2020-03"
+    },
+    {
+      "company": "XYZ 信息技术公司",
+      "description": "参与多个核心产品的开发",
+      "end_date": "2020-02",
+      "highlights": [
+        "开发内部运营管理平台，日活用户 5000+",
+        "优化数据库查询性能，响应时间降低 60%"
+      ],
+      "position": "软件工程师",
+      "start_date": "2016-07"
+    }
+  ]
+}

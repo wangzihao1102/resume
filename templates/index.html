@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+{% block title %}{{ resume.personal_info.name }} - 个人简历{% endblock %}
+
+{% block content %}
+<div class="resume-container">
+    <!-- 左侧栏 -->
+    <aside class="sidebar">
+        <div class="sidebar-inner">
+            <!-- 姓名和职位 -->
+            <div class="profile-header">
+                {% if resume.personal_info.avatar_url %}
+                <img class="avatar" src="{{ resume.personal_info.avatar_url }}" alt="头像">
+                {% endif %}
+                <h1 class="name">{{ resume.personal_info.name or '姓名' }}</h1>
+                <p class="title">{{ resume.personal_info.title or '职位' }}</p>
+            </div>
+
+            <!-- 联系方式 -->
+            <section class="sidebar-section">
+                <h2 class="section-title">联系方式</h2>
+                <ul class="contact-list">
+                    {% if resume.personal_info.email %}
+                    <li>
+                        <span class="icon">✉</span>
+                        <a href="mailto:{{ resume.personal_info.email }}">{{ resume.personal_info.email }}</a>
+                    </li>
+                    {% endif %}
+                    {% if resume.personal_info.phone %}
+                    <li>
+                        <span class="icon">☎</span>
+                        <span>{{ resume.personal_info.phone }}</span>
+                    </li>
+                    {% endif %}
+                    {% if resume.personal_info.location %}
+                    <li>
+                        <span class="icon">📍</span>
+                        <span>{{ resume.personal_info.location }}</span>
+                    </li>
+                    {% endif %}
+                    {% if resume.personal_info.website %}
+                    <li>
+                        <span class="icon">🌐</span>
+                        <a href="{{ resume.personal_info.website }}" target="_blank">{{ resume.personal_info.website }}</a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </section>
+
+            <!-- 技能 -->
+            {% if resume.skills %}
+            <section class="sidebar-section">
+                <h2 class="section-title">技能</h2>
+                <ul class="skill-list">
+                    {% for skill in resume.skills %}
+                    <li>
+                        <span class="skill-name">{{ skill.name }}</span>
+                        {% if skill.level %}
+                        <span class="skill-level">{{ skill.level }}</span>
+                        {% endif %}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </section>
+            {% endif %}
+
+            <!-- 语言 -->
+            {% if resume.languages %}
+            <section class="sidebar-section">
+                <h2 class="section-title">语言能力</h2>
+                <ul class="lang-list">
+                    {% for lang in resume.languages %}
+                    <li>
+                        <span>{{ lang.name }}</span>
+                        <span class="lang-level">{{ lang.proficiency }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </section>
+            {% endif %}
+
+            <!-- 证书 -->
+            {% if resume.certifications %}
+            <section class="sidebar-section">
+                <h2 class="section-title">证书</h2>
+                <ul class="cert-list">
+                    {% for cert in resume.certifications %}
+                    <li>
+                        <strong>{{ cert.name }}</strong>
+                        <span>{{ cert.issuer }}</span>
+                        <span class="cert-date">{{ cert.date }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </section>
+            {% endif %}
+        </div>
+    </aside>
+
+    <!-- 右侧主区域 -->
+    <main class="main-content">
+        <!-- 个人简介 -->
+        {% if resume.personal_info.summary %}
+        <section class="main-section">
+            <h2 class="section-heading">个人简介</h2>
+            <p class="summary-text">{{ resume.personal_info.summary }}</p>
+        </section>
+        {% endif %}
+
+        <!-- 工作经历 -->
+        {% if resume.work_experience %}
+        <section class="main-section">
+            <h2 class="section-heading">工作经历</h2>
+            {% for work in resume.work_experience %}
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <h3>{{ work.position }}</h3>
+                    <span class="date">{{ work.start_date }} — {{ work.end_date }}</span>
+                </div>
+                <p class="institution">{{ work.company }}</p>
+                {% if work.description %}
+                <p class="desc">{{ work.description }}</p>
+                {% endif %}
+                {% if work.highlights %}
+                <ul class="highlight-list">
+                    {% for h in work.highlights %}
+                    <li>{{ h }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        <!-- 教育经历 -->
+        {% if resume.education %}
+        <section class="main-section">
+            <h2 class="section-heading">教育经历</h2>
+            {% for edu in resume.education %}
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <h3>{{ edu.school }}</h3>
+                    <span class="date">{{ edu.start_date }} — {{ edu.end_date }}</span>
+                </div>
+                <p class="institution">{{ edu.degree }} · {{ edu.major }}</p>
+                {% if edu.description %}
+                <p class="desc">{{ edu.description }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+
+        <!-- 项目经历 -->
+        {% if resume.projects %}
+        <section class="main-section">
+            <h2 class="section-heading">项目经历</h2>
+            {% for proj in resume.projects %}
+            <div class="timeline-item">
+                <h3>
+                    {% if proj.url %}
+                    <a href="{{ proj.url }}" target="_blank">{{ proj.name }}</a>
+                    {% else %}
+                    {{ proj.name }}
+                    {% endif %}
+                </h3>
+                <p class="desc">{{ proj.description }}</p>
+                {% if proj.technologies %}
+                <div class="tech-tags">
+                    {% for tech in proj.technologies %}
+                    <span class="tag">{{ tech }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </section>
+        {% endif %}
+    </main>
+</div>
+{% endblock %}
