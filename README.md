@@ -35,6 +35,7 @@ python scripts/build_static.py clean
 
 ```
 ├── app.py                      # Flask 应用入口
+├── utils.py                    # 公共数据工具函数
 ├── requirements.txt            # Python 依赖 (Flask)
 ├── data/resume.json            # 简历数据源
 ├── static/                     # 静态资源 (CSS / JS)
