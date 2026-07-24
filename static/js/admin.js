@@ -2,6 +2,13 @@
  * 简历管理后台 - 交互脚本
  */
 
+// ===== 工具函数 =====
+
+const escapeHtml = (() => {
+    const map = {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'};
+    return (str) => str.replace(/[&<>"']/g, (ch) => map[ch]);
+})();
+
 // ===== 数组项模板 =====
 const WORK_EXPERIENCE_TEMPLATE = {
     company: '', position: '', start_date: '', end_date: '',
@@ -266,8 +273,4 @@ function setNestedValue(obj, path, value) {
     target[last] = value;
 }
 
-function escapeHtml(str) {
-    const div = document.createElement('div');
-    div.textContent = str;
-    return div.innerHTML;
-}
+

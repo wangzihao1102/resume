@@ -1,56 +1,24 @@
-"""
-将 Jinja2 模板渲染为静态 HTML，供 GitHub Pages 使用。
+"""将 Jinja2 模板渲染为静态 HTML，供 GitHub Pages 使用。
 
 用法:
     python scripts/build_static.py       # 构建到 dist/
     python scripts/build_static.py clean  # 先清空 dist/
 """
+
 import os
-import sys
 import shutil
-import json
+import sys
+
 from jinja2 import Environment, FileSystemLoader, pass_context
 
-# 项目根目录
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from utils import load_data
+
+# ── 路径常量 ──────────────────────────────────────────────────────
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE_DIR = os.path.join(ROOT, 'templates')
 STATIC_DIR = os.path.join(ROOT, 'static')
 OUTPUT_DIR = os.path.join(ROOT, 'dist')
-
-
-def load_resume_data():
-    """从 data/resume.json 加载简历数据（与 app.py 的 load_data 逻辑一致）"""
-    data_file = os.path.join(ROOT, 'data', 'resume.json')
-    try:
-        with open(data_file, 'r', encoding='utf-8') as f:
-            loaded = json.load(f)
-    except (FileNotFoundError, json.JSONDecodeError):
-        loaded = {}
-
-    default = {
-        "personal_info": {
-            "name": "", "title": "", "email": "", "phone": "",
-            "location": "", "website": "", "avatar_url": "", "summary": ""
-        },
-        "education": [],
-        "work_experience": [],
-        "skills": [],
-        "projects": [],
-        "languages": [],
-        "certifications": []
-    }
-    return deep_merge(default, loaded)
-
-
-def deep_merge(default, loaded):
-    """深度合并：用 loaded 覆盖 default"""
-    result = dict(default)
-    for key, value in loaded.items():
-        if key in result and isinstance(result[key], dict) and isinstance(value, dict):
-            result[key] = deep_merge(result[key], value)
-        else:
-            result[key] = value
-    return result
 
 
 @pass_context
@@ -59,7 +27,6 @@ def url_for(ctx, endpoint, **kwargs):
     if endpoint == 'static':
         filename = kwargs.get('filename', '')
         return '/static/' + filename
-    # 默认页面直接映射为文件名
     return '/' + endpoint + '.html'
 
 
@@ -83,14 +50,13 @@ def main():
     if clean and os.path.exists(OUTPUT_DIR):
         shutil.rmtree(OUTPUT_DIR)
     elif not clean and os.path.exists(OUTPUT_DIR):
-        # 删除旧的 .html 文件但保留目录结构
-        for root, dirs, files in os.walk(OUTPUT_DIR):
-            for f in files:
-                if f.endswith('.html'):
-                    os.remove(os.path.join(root, f))
+        for root, _dirs, files in os.walk(OUTPUT_DIR):
+            for fname in files:
+                if fname.endswith('.html'):
+                    os.remove(os.path.join(root, fname))
 
+    resume = load_data()
     print(f"Loading resume data from {os.path.join(ROOT, 'data/resume.json')}...")
-    resume = load_resume_data()
     print(f"Loaded: {resume['personal_info']['name']} - {resume['personal_info']['title']}\n")
 
     # 渲染页面
@@ -108,7 +74,7 @@ def main():
         print(f"  -> {dest_static}/")
     print()
 
-    print(f"Done! Static site ready at dist/")
+    print("Done! Static site ready at dist/")
     print(f"Deploy to: https://wangzihao1102.github.io/resume/")
 
 
